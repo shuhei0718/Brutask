@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: #f5f0e8;
+  margin: 0;
+  padding: 0;
+}
+
+.font-mono {
+  font-family: 'Space Mono', monospace !important;
+}
+
+/* Neubrutalism shadow utility */
+.neu-shadow {
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+.neu-shadow-lg {
+  box-shadow: 6px 6px 0px 0px #000;
+}
+
+.neu-shadow-sm {
+  box-shadow: 2px 2px 0px 0px #000;
+}
+
+.neu-shadow-inset {
+  box-shadow: inset 4px 4px 0px 0px #000;
+}
+
+/* Checkbox custom */
+.neu-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 3px solid #000;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.1s;
+}
+
+.neu-checkbox:checked {
+  background: #000;
+}
+
+.neu-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #e5e0d8;
+  border-left: 2px solid #000;
+}
+::-webkit-scrollbar-thumb {
+  background: #000;
+}
+
+/* Transition for task items */
+.task-enter {
+  animation: taskEnter 0.2s ease-out;
+}
+
+@keyframes taskEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.shake {
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
